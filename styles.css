@@ -744,3 +744,20 @@ a {
     font-size: 22px;
   }
 }
+
+/* Telefonda parmakla kolay basılsın diye küçük bağlantıları büyüt */
+@media (max-width: 680px) {
+  .quick-nav a,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .theme-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .lang-btn {
+    min-height: 40px;
+  }
+}
