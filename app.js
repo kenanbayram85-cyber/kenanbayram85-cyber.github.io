@@ -14,6 +14,8 @@ const UI_TEXT = {
     filterApps: "Uygulamalar",
     appStore: "App Store",
     googlePlay: "Google Play",
+    forIos: "iPhone için",
+    forAndroid: "Android için",
     androidSoon: "Android yakında",
     privacy: "Gizlilik Politikası",
     zoomHint: "Büyütmek için görsele dokun",
@@ -37,6 +39,8 @@ const UI_TEXT = {
     filterApps: "Apps",
     appStore: "App Store",
     googlePlay: "Google Play",
+    forIos: "For iPhone",
+    forAndroid: "For Android",
     androidSoon: "Android soon",
     privacy: "Privacy Policy",
     zoomHint: "Tap a screenshot to enlarge it",
@@ -284,7 +288,7 @@ function renderProjects() {
     .map((p) => {
       const copy = p[currentLang];
       const androidMarkup = p.googlePlay
-        ? `<a class="store-btn" href="${p.googlePlay}" target="_blank" rel="noopener">${PLAY_ICON}<span>${t.googlePlay}</span></a>`
+        ? `<a class="store-btn" href="${p.googlePlay}" target="_blank" rel="noopener">${PLAY_ICON}<span class="store-text"><small>${t.forAndroid}</small>${t.googlePlay}</span></a>`
         : `<span class="store-soon">${PLAY_ICON}<span>${t.androidSoon}</span></span>`;
 
       const shotsHtml = p.screenshots
@@ -310,7 +314,7 @@ function renderProjects() {
               </div>
             </div>
             <div class="store-actions">
-              <a class="store-btn store-btn-primary" href="${p.appStore}" target="_blank" rel="noopener">${APPLE_ICON}<span>${t.appStore}</span></a>
+              <a class="store-btn store-btn-primary" href="${p.appStore}" target="_blank" rel="noopener">${APPLE_ICON}<span class="store-text"><small>${t.forIos}</small>${t.appStore}</span></a>
               ${androidMarkup}
             </div>
           </div>
