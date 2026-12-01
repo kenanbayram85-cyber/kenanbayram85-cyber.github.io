@@ -1,30 +1,123 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr" data-theme="slate">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NextKen Games</title>
-<meta name="description" content="NextKen Games, independent mobile game studio.">
-<style>
-  :root{--bg:#f6f7f4;--fg:#1d2321;--muted:#5b6461;--link:#0b6e5b}
-  @media (prefers-color-scheme:dark){:root{--bg:#121614;--fg:#eef1ee;--muted:#a3aca8;--link:#6fd3bc}}
-  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px;font-size:32px}
-  h2{margin:32px 0 6px;font-size:22px}
-  p{margin:6px 0;color:var(--muted)}
-  a{color:var(--link)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextKen Games | Mobil oyunlar ve uygulamalar</title>
+  <meta name="description" content="Kenan Bayram'ın mobil oyunları ve uygulamaları: HELK, NextSoccer, Trenchfall ve Undercut.">
+  <meta property="og:title" content="NextKen Games | Mobile games and apps">
+  <meta property="og:description" content="Mobile games and apps by Kenan Bayram: HELK, NextSoccer, Trenchfall and Undercut.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kenanbayram85-cyber.github.io/assets/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1>NextKen Games</h1>
-  <p>Independent mobile game studio.</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="NextKen Games">
+        <img class="brand-logo" src="assets/logo.jpg" alt="NextKen Games" width="40" height="40">
+        <span class="brand-text">
+          <strong>NextKen Games</strong>
+          <small data-i18n="brandSub">Mobil oyunlar ve uygulamalar</small>
+        </span>
+      </a>
 
-  <h2>HELK</h2>
-  <p>A calm, clever block puzzle.</p>
-  <p><a href="https://apps.apple.com/app/id6820585124">App Store</a> ·
-     <a href="https://sites.google.com/view/helk-privacy-policy/ana-sayfa">Privacy policy</a></p>
-</main>
+      <div class="controls">
+        <div class="theme-picker" role="group" aria-label="Tema seçimi">
+          <button class="theme-btn" data-theme-set="slate" type="button" title="Koyu Slate" aria-pressed="true">
+            <span class="swatch swatch-slate"></span>
+            <span class="theme-label" data-i18n="themeSlate">Slate</span>
+          </button>
+          <button class="theme-btn" data-theme-set="paper" type="button" title="Sıcak Krem" aria-pressed="false">
+            <span class="swatch swatch-paper"></span>
+            <span class="theme-label" data-i18n="themePaper">Krem</span>
+          </button>
+          <button class="theme-btn" data-theme-set="dusk" type="button" title="Yumuşak Gece" aria-pressed="false">
+            <span class="swatch swatch-dusk"></span>
+            <span class="theme-label" data-i18n="themeDusk">Gece</span>
+          </button>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Dil seçimi">
+          <button class="lang-btn" data-lang-set="tr" type="button" aria-pressed="true">TR</button>
+          <button class="lang-btn" data-lang-set="en" type="button" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">KENAN BAYRAM · BAĞIMSIZ GELİŞTİRİCİ</p>
+      <h1 data-i18n="heroTitle">Telefon için yaptığım oyunlar ve uygulamalar</h1>
+      <p class="hero-lead" data-i18n="heroLead">Dördü de ücretsiz indiriliyor. Trenchfall ve Undercut şimdilik yalnızca iPhone'da, Android sürümleri yolda.</p>
+
+      <div class="hero-bar">
+        <div class="filter-pills" role="tablist" aria-label="Kategori filtresi">
+          <button class="pill active" data-filter="all" type="button" role="tab" aria-selected="true">
+            <span data-i18n="filterAll">Tümü</span>
+            <span class="pill-count">4</span>
+          </button>
+          <button class="pill" data-filter="game" type="button" role="tab" aria-selected="false">
+            <span data-i18n="filterGames">Oyunlar</span>
+            <span class="pill-count">3</span>
+          </button>
+          <button class="pill" data-filter="app" type="button" role="tab" aria-selected="false">
+            <span data-i18n="filterApps">Uygulamalar</span>
+            <span class="pill-count">1</span>
+          </button>
+        </div>
+
+        <nav class="quick-nav" aria-label="Projeler">
+          <a href="#helk">HELK</a>
+          <a href="#nextsoccer">NextSoccer</a>
+          <a href="#trenchfall">Trenchfall</a>
+          <a href="#undercut">Undercut</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-list" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo.jpg" alt="" width="28" height="28" aria-hidden="true">
+        <div>
+          <strong>NextKen Games</strong>
+          <p class="footer-note" data-i18n="footerNote">HELK, NextSoccer, Trenchfall ve Undercut'ı Kenan Bayram yapıyor.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:kenanbayram85@gmail.com" data-i18n="contact">İletişim</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://sites.google.com/view/helk-privacy-policy/ana-sayfa" target="_blank" rel="noopener">HELK Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://51-178-45-21.sslip.io/privacy.html" target="_blank" rel="noopener">NextSoccer Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://trenchfall.51-178-45-21.sslip.io/privacy" target="_blank" rel="noopener">Trenchfall Privacy</a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://sites.google.com/view/undercut-gizlilik" target="_blank" rel="noopener">Undercut Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Görsel önizleme">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Kapat">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Önceki">&#8249;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Sonraki">&#8250;</button>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
