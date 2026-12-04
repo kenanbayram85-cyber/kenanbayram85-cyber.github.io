@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr" data-theme="slate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kasa — Kişisel Şifre Kasam</title>
+  <meta name="theme-color" content="#11151b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Auth / Lock Screen -->
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <img class="auth-logo" src="icon-192.png" alt="Kasa" width="56" height="56">
+        <h1>Kasa</h1>
+        <p id="authSubtitle" class="muted">Tamamen çevrimdışı, AES-256 şifreli kişisel kasan.</p>
+      </div>
+
+      <!-- First-time Setup Form -->
+      <form id="setupForm" class="stack" hidden>
+        <label class="field">
+          <span>Ana şifreni belirle</span>
+          <div class="input-row">
+            <input id="setupPass" type="password" autocomplete="new-password" minlength="4" required placeholder="En az 4 karakter">
+            <button type="button" class="icon-btn toggle-vis" data-target="setupPass" aria-label="Göster">👁</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Ana şifreyi tekrar yaz</span>
+          <div class="input-row">
+            <input id="setupPass2" type="password" autocomplete="new-password" minlength="4" required placeholder="Aynı şifreyi tekrar yaz">
+            <button type="button" class="icon-btn toggle-vis" data-target="setupPass2" aria-label="Göster">👁</button>
+          </div>
+        </label>
+        <p class="hint">⚠️ Bu şifre sadece senin cihazında kullanılır ve unutursan kurtarılamaz. Aklında kalan güçlü bir şifre seç.</p>
+        <p id="setupError" class="error-msg" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg">Kasayı Oluştur</button>
+        <div class="divider"><span>veya</span></div>
+        <button type="button" id="setupRestoreBtn" class="btn btn-ghost">Başka cihazdan .kasa yedeği yükle</button>
+      </form>
+
+      <!-- Unlock Form -->
+      <form id="unlockForm" class="stack" hidden>
+        <label class="field">
+          <span>Ana şifre</span>
+          <div class="input-row">
+            <input id="unlockPass" type="password" autocomplete="current-password" required placeholder="Kasayı açmak için şifreni yaz">
+            <button type="button" class="icon-btn toggle-vis" data-target="unlockPass" aria-label="Göster">👁</button>
+          </div>
+        </label>
+        <p id="unlockError" class="error-msg" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg">Kasayı Aç</button>
+      </form>
+
+      <div class="auth-foot">
+        <span>🔒 İnternete hiçbir veri gönderilmez</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Vault App -->
+  <div id="vaultView" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <img src="icon-192.png" alt="Kasa" width="32" height="32" class="brand-img">
+          <strong>Kasa</strong>
+          <span id="countBadge" class="count-badge">0</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="themeBtn" class="btn btn-sm btn-ghost" title="Tema değiştir">Tema</button>
+          <button type="button" id="syncBtn" class="btn btn-sm btn-ghost">Yedek / Aktar</button>
+          <button type="button" id="lockBtn" class="btn btn-sm btn-ghost">🔒 Kilitle</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Search + Add Bar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Ara... (örn. gmail, banka, steam)" autocomplete="off" spellcheck="false">
+          <button type="button" id="clearSearchBtn" class="clear-btn" hidden aria-label="Temizle">&times;</button>
+        </div>
+        <button type="button" id="addBtn" class="btn btn-primary add-btn">+ Yeni Hesap</button>
+      </div>
+
+      <!-- Simple Category Pills -->
+      <div id="categoryBar" class="cat-bar" role="tablist" aria-label="Kategoriler"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" hidden>
+        <p id="emptyTitle" class="empty-title">Henüz kayıtlı hesap yok</p>
+        <p id="emptyDesc" class="muted">İlk hesabını eklemek için yukarıdaki <strong>+ Yeni Hesap</strong> butonuna dokun.</p>
+      </div>
+
+      <!-- Accounts List -->
+      <div id="accountsList" class="accounts-list"></div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Account Modal -->
+  <div id="entryModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="entryModalTitle">Yeni Hesap</h2>
+        <button type="button" class="icon-btn" data-close-modal="entryModal" aria-label="Kapat">&times;</button>
+      </div>
+      <form id="entryForm" class="stack">
+        <input type="hidden" id="entryId">
+        <label class="field">
+          <span>Site / Uygulama Adı *</span>
+          <input id="entryTitle" type="text" required placeholder="Örn: Gmail, Steam, Garanti BBVA">
+        </label>
+        <label class="field">
+          <span>Kullanıcı Adı / E-posta</span>
+          <input id="entryUser" type="text" autocomplete="off" placeholder="Örn: kenanbayram85@gmail.com">
+        </label>
+        <label class="field">
+          <span>Şifre *</span>
+          <div class="input-row">
+            <input id="entryPass" type="password" required autocomplete="off" placeholder="Şifreni yaz veya üret">
+            <button type="button" class="icon-btn toggle-vis" data-target="entryPass" aria-label="Göster">👁</button>
+            <button type="button" id="genPassBtn" class="btn btn-sm btn-ghost" title="Güçlü şifre üret">🎲 Üret</button>
+          </div>
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Kategori</span>
+            <select id="entryCat">
+              <option value="Genel">Genel</option>
+              <option value="Mail">Mail</option>
+              <option value="Banka">Banka</option>
+              <option value="Oyun">Oyun</option>
+              <option value="Sosyal">Sosyal</option>
+              <option value="İş">İş / Geliştirici</option>
+            </select>
+          </label>
+          <label class="field checkbox-field">
+            <span>Favori</span>
+            <span class="check-wrap">
+              <input id="entryFav" type="checkbox">
+              <span>En üstte sabitle ★</span>
+            </span>
+          </label>
+        </div>
+        <label class="field">
+          <span>Not *(isteğe bağlı)*</span>
+          <textarea id="entryNote" rows="2" placeholder="Örn: 2FA yedek kodu, PIN veya kısa not..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="deleteEntryBtn" class="btn btn-danger" hidden>Sil</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal="entryModal">Vazgeç</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sync / Backup / Master Password Modal -->
+  <div id="syncModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="syncModalTitle">Yedekle &amp; Cihazlar Arası Aktar</h2>
+        <button type="button" class="icon-btn" data-close-modal="syncModal" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="stack">
+        <div class="info-box">
+          <strong>1. Şifreli Yedek İndir (`.kasa`)</strong>
+          <p class="muted">Tüm şifrelerin AES-256 ile şifrelenmiş tek bir dosya olarak iner. Bu dosyayı telefonuna/PC'ne (USB, Drive, Telegram vb.) güvenle aktarabilirsin.</p>
+          <button type="button" id="exportBtn" class="btn btn-primary">⬇ Şifreli .kasa Dosyası İndir</button>
+        </div>
+
+        <div class="info-box">
+          <strong>2. Başka Cihazdan `.kasa` Yükle</strong>
+          <p class="muted">Diğer cihazdan aktardığın `.kasa` dosyasını seç; mevcut kayıtlarınla akıllıca birleştirir (hiçbirini kaybetmeden).</p>
+          <div class="row-gap">
+            <button type="button" id="importMergeBtn" class="btn btn-ghost">⬆ Yükle ve Birleştir</button>
+            <button type="button" id="importReplaceBtn" class="btn btn-ghost">Üzerine Yaz</button>
+          </div>
+        </div>
+
+        <details class="change-pass-details">
+          <summary>Ana şifreyi değiştir</summary>
+          <form id="changePassForm" class="stack" style="margin-top:12px;">
+            <input id="newMasterPass" type="password" minlength="4" required placeholder="Yeni ana şifre (en az 4 karakter)">
+            <input id="newMasterPass2" type="password" minlength="4" required placeholder="Yeni ana şifreyi tekrar yaz">
+            <p id="changePassError" class="error-msg" hidden></p>
+            <button type="submit" class="btn btn-ghost">Ana Şifreyi Güncelle</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for .kasa import -->
+  <input type="file" id="importFileInput" accept=".kasa,.json,application/json" hidden>
+
+  <!-- Import password prompt modal -->
+  <div id="importPassModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="importPassTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="importPassTitle">Yedek Dosyası Şifresi</h2>
+        <button type="button" class="icon-btn" data-close-modal="importPassModal" aria-label="Kapat">&times;</button>
+      </div>
+      <form id="importPassForm" class="stack">
+        <p id="importPassDesc" class="muted">Seçilen `.kasa` dosyasını açmak için o dosyanın ana şifresini yaz.</p>
+        <input id="importPassInput" type="password" required placeholder="Dosyanın ana şifresi">
+        <p id="importPassError" class="error-msg" hidden></p>
+        <div class="modal-actions">
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal="importPassModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Aç ve Yükle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
