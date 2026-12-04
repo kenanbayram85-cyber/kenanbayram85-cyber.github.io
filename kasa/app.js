@@ -165,6 +165,7 @@ function lockVault(reason) {
   clearTimeout(idleTimer);
   closeModal("entryModal");
   closeModal("syncModal");
+  closeModal("pasteImportModal");
   closeModal("importPassModal");
   showAuthScreen();
   if (reason) showToast(reason);
@@ -398,22 +399,61 @@ accountsList.addEventListener("click", async (e) => {
   }
 });
 
-// === Export & Import (.kasa) ===
+// === Export & Import (.kasa.json / .kasa / .bin / Paste) ===
+function readFileAsTextSafe(file) {
+  return new Promise((resolve, reject) => {
+    if (typeof FileReader !== "undefined") {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(reader.error || new Error("READ_ERR"));
+      reader.readAsText(file, "utf-8");
+      return;
+    }
+    file.text().then(resolve, reject);
+  });
+}
+
+function parseVaultBlob(rawText) {
+  const cleaned = String(rawText || "").replace(/^\uFEFF/, "").trim();
+  const parsed = JSON.parse(cleaned);
+  if (!parsed || parsed.app !== "kasa-vault" || !parsed.ct || !parsed.salt || !parsed.iv) {
+    throw new Error("NOT_KASA_VAULT");
+  }
+  return parsed;
+}
+
+function openImportPasswordPrompt(parsedBlob) {
+  pendingImportBlob = parsedBlob;
+  document.getElementById("importPassInput").value = "";
+  document.getElementById("importPassError").hidden = true;
+  closeModal("syncModal");
+  closeModal("pasteImportModal");
+  openModal("importPassModal");
+  setTimeout(() => document.getElementById("importPassInput").focus(), 40);
+}
+
 document.getElementById("exportBtn").addEventListener("click", async () => {
   await persistVault();
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) return;
-  const blob = new Blob([raw], { type: "application/json" });
+  const blob = new Blob([raw], { type: "application/json;charset=utf-8" });
   const dateStr = new Date().toISOString().slice(0, 10);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `kasa-yedek-${dateStr}.kasa`;
+  a.download = `kasa-yedek-${dateStr}.kasa.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-  showToast("✓ Şifreli .kasa yedeği indirildi");
+  showToast("✓ Şifreli yedek (.kasa.json) indirildi");
+});
+
+document.getElementById("copyBackupBtn").addEventListener("click", async () => {
+  await persistVault();
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  await copyText(raw, "Şifreli yedek metni");
 });
 
 function triggerImport(mode) {
@@ -423,28 +463,48 @@ function triggerImport(mode) {
   fi.click();
 }
 
+function triggerPasteImport(mode) {
+  pendingImportMode = mode;
+  document.getElementById("pasteBackupInput").value = "";
+  document.getElementById("pasteImportError").hidden = true;
+  closeModal("syncModal");
+  openModal("pasteImportModal");
+  setTimeout(() => document.getElementById("pasteBackupInput").focus(), 40);
+}
+
 document.getElementById("importMergeBtn").addEventListener("click", () => triggerImport("merge"));
 document.getElementById("importReplaceBtn").addEventListener("click", () => triggerImport("replace"));
 document.getElementById("setupRestoreBtn").addEventListener("click", () => triggerImport("setup"));
+document.getElementById("pasteMergeBtn").addEventListener("click", () => triggerPasteImport("merge"));
+document.getElementById("setupPasteBtn").addEventListener("click", () => triggerPasteImport("setup"));
 
 document.getElementById("importFileInput").addEventListener("change", async (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if (!parsed || parsed.app !== "kasa-vault" || !parsed.ct) {
-      showToast("Geçerli bir .kasa dosyası değil.");
-      return;
+    const text = await readFileAsTextSafe(file);
+    const parsed = parseVaultBlob(text);
+    openImportPasswordPrompt(parsed);
+  } catch (err) {
+    if (err && err.message === "NOT_KASA_VAULT") {
+      showToast("Bu dosya geçerli bir Kasa yedeği değil.");
+    } else {
+      showToast("Dosya okunamadı — 'Şifreli Metni Kopyala/Yapıştır' yöntemini deneyebilirsin.");
     }
-    pendingImportBlob = parsed;
-    document.getElementById("importPassInput").value = "";
-    document.getElementById("importPassError").hidden = true;
-    closeModal("syncModal");
-    openModal("importPassModal");
-    setTimeout(() => document.getElementById("importPassInput").focus(), 40);
+  }
+});
+
+document.getElementById("pasteImportForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("pasteImportError");
+  errEl.hidden = true;
+  const raw = document.getElementById("pasteBackupInput").value;
+  try {
+    const parsed = parseVaultBlob(raw);
+    openImportPasswordPrompt(parsed);
   } catch {
-    showToast("Dosya okunamadı.");
+    errEl.textContent = "Geçerli bir şifreli Kasa metni değil. Tüm metni eksiksiz yapıştırdığından emin ol.";
+    errEl.hidden = false;
   }
 });
 

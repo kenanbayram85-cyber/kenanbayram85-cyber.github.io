@@ -1,4 +1,4 @@
-const CACHE_NAME = "kasa-offline-v2";
+const CACHE_NAME = "kasa-offline-v3";
 const ASSETS = [
   "./",
   "./index.html",

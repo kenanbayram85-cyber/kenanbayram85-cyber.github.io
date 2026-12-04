@@ -42,7 +42,8 @@
         <p id="setupError" class="error-msg" hidden></p>
         <button type="submit" class="btn btn-primary btn-lg">Kasayı Oluştur</button>
         <div class="divider"><span>veya</span></div>
-        <button type="button" id="setupRestoreBtn" class="btn btn-ghost">Başka cihazdan .kasa yedeği yükle</button>
+        <button type="button" id="setupRestoreBtn" class="btn btn-ghost">Başka cihazdan yedek dosyası yükle</button>
+        <button type="button" id="setupPasteBtn" class="btn btn-ghost">📋 Şifreli yedek metnini yapıştır</button>
       </form>
 
       <!-- Unlock Form -->
@@ -174,17 +175,21 @@
       </div>
       <div class="stack">
         <div class="info-box">
-          <strong>1. Şifreli Yedek İndir (`.kasa`)</strong>
-          <p class="muted">Tüm şifrelerin AES-256 ile şifrelenmiş tek bir dosya olarak iner. Bu dosyayı telefonuna/PC'ne (USB, Drive, Telegram vb.) güvenle aktarabilirsin.</p>
-          <button type="button" id="exportBtn" class="btn btn-primary">⬇ Şifreli .kasa Dosyası İndir</button>
+          <strong>1. Şifreli Yedek Al</strong>
+          <p class="muted">Tüm şifrelerin AES-256 ile şifrelenmiş olarak dışa aktarılır. Dosya indir veya tek tıkla şifreli metin olarak kopyalayıp kendine (Telegram/WhatsApp) gönder.</p>
+          <div class="row-gap">
+            <button type="button" id="exportBtn" class="btn btn-primary">⬇ Yedek İndir (.json)</button>
+            <button type="button" id="copyBackupBtn" class="btn btn-ghost">📋 Şifreli Metni Kopyala</button>
+          </div>
         </div>
 
         <div class="info-box">
-          <strong>2. Başka Cihazdan `.kasa` Yükle</strong>
-          <p class="muted">Diğer cihazdan aktardığın `.kasa` dosyasını seç; mevcut kayıtlarınla akıllıca birleştirir (hiçbirini kaybetmeden).</p>
+          <strong>2. Başka Cihazdan Yükle</strong>
+          <p class="muted">Diğer cihazdan aktardığın yedek dosyasını seç veya kopyaladığın şifreli metni yapıştır.</p>
           <div class="row-gap">
-            <button type="button" id="importMergeBtn" class="btn btn-ghost">⬆ Yükle ve Birleştir</button>
-            <button type="button" id="importReplaceBtn" class="btn btn-ghost">Üzerine Yaz</button>
+            <button type="button" id="importMergeBtn" class="btn btn-ghost">⬆ Dosyadan Birleştir</button>
+            <button type="button" id="importReplaceBtn" class="btn btn-ghost">Dosyadan Üzerine Yaz</button>
+            <button type="button" id="pasteMergeBtn" class="btn btn-ghost">📋 Metinden Birleştir</button>
           </div>
         </div>
 
@@ -201,8 +206,28 @@
     </div>
   </div>
 
-  <!-- Hidden file input for .kasa import -->
-  <input type="file" id="importFileInput" accept=".kasa,.json,application/json" hidden>
+  <!-- Hidden file input for backup import (accept all so Android .bin/.kasa/.json all work) -->
+  <input type="file" id="importFileInput" hidden>
+
+  <!-- Paste encrypted backup modal -->
+  <div id="pasteImportModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pasteImportTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pasteImportTitle">Şifreli Yedek Metnini Yapıştır</h2>
+        <button type="button" class="icon-btn" data-close-modal="pasteImportModal" aria-label="Kapat">&times;</button>
+      </div>
+      <form id="pasteImportForm" class="stack">
+        <p class="muted">Diğer cihazda "Şifreli Metni Kopyala" ile aldığın metni buraya yapıştır.</p>
+        <textarea id="pasteBackupInput" rows="5" required placeholder='{"app":"kasa-vault",...}'></textarea>
+        <p id="pasteImportError" class="error-msg" hidden></p>
+        <div class="modal-actions">
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal="pasteImportModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Devam Et</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Import password prompt modal -->
   <div id="importPassModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="importPassTitle">
