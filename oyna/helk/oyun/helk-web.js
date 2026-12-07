@@ -70,7 +70,7 @@
     })();
   }
 
-  var rewardKind = null, rewardGranted = false, adOpen = false;
+  var rewardKind = null, rewardGranted = false, adOpen = false, rewardOpened = false;
   function adOpened() { if (!adOpen) { adOpen = true; fire('helk-background'); } }
   function adClosed() { if (adOpen) { adOpen = false; fire('helk-foreground'); } }
 
@@ -100,7 +100,10 @@
       else if (state === 'closed' || state === 'failed') { adClosed(); result('interstitial', state); }
     });
     ad.on('rewarded_state_changed', function (state) {
-      if (state === 'opened') adOpened();
+      if (state === 'opened') { rewardOpened = true; adOpened(); }
+      // Reklam hiç açılmadan başarısız olduysa platform ödüllü reklam vermiyor
+      // (ör. CrazyGames Basic Launch): ikinci şans teklifi bir daha gösterilmez.
+      if (state === 'failed' && !rewardOpened) web.rewarded = false;
       else if (state === 'rewarded') rewardGranted = true;
       else if (state === 'closed' || state === 'failed') {
         adClosed();
@@ -143,7 +146,10 @@
         msg('game_ready');
         try {
           if (B.advertisement && B.advertisement.isBannerSupported) {
-            document.body.classList.add('web-banner');
+            // Alan yalnız banner gerçekten görünürken ayrılır (Basic Launch'ta banner yok).
+            B.advertisement.on('banner_state_changed', function (state) {
+              document.body.classList.toggle('web-banner', state === 'shown');
+            });
             B.advertisement.showBanner('bottom');
           }
         } catch (e) {}
