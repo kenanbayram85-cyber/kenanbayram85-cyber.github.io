@@ -16,6 +16,8 @@ const UI_TEXT = {
     googlePlay: "Google Play",
     forIos: "iPhone için",
     forAndroid: "Android için",
+    playWeb: "Tarayıcıda oyna",
+    playWebSub: "Hemen dene",
     androidSoon: "Android yakında",
     privacy: "Gizlilik Politikası",
     zoomHint: "Büyütmek için görsele dokun",
@@ -41,6 +43,8 @@ const UI_TEXT = {
     googlePlay: "Google Play",
     forIos: "For iPhone",
     forAndroid: "For Android",
+    playWeb: "Play in browser",
+    playWebSub: "Try it now",
     androidSoon: "Android soon",
     privacy: "Privacy Policy",
     zoomHint: "Tap a screenshot to enlarge it",
@@ -67,6 +71,7 @@ const PROJECTS = [
     ],
     appStore: "https://apps.apple.com/tr/app/id6820585124",
     googlePlay: "https://play.google.com/store/apps/details?id=com.nextkengames.helk",
+    webPlay: "oyna/helk/",
     privacy: "https://sites.google.com/view/helk-privacy-policy/ana-sayfa",
     tr: {
       genre: "Bulmaca",
@@ -279,6 +284,8 @@ function setLang(lang) {
   renderProjects();
 }
 
+const PLAY_WEB_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>`;
+
 function renderProjects() {
   const container = document.getElementById("projects");
   const t = UI_TEXT[currentLang];
@@ -316,6 +323,7 @@ function renderProjects() {
             <div class="store-actions">
               <a class="store-btn store-btn-primary" href="${p.appStore}" target="_blank" rel="noopener">${APPLE_ICON}<span class="store-text"><small>${t.forIos}</small>${t.appStore}</span></a>
               ${androidMarkup}
+              ${p.webPlay ? `<a class="store-btn store-btn-web" href="${p.webPlay}">${PLAY_WEB_ICON}<span class="store-text"><small>${t.playWebSub}</small>${t.playWeb}</span></a>` : ""}
             </div>
           </div>
 

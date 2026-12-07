@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HELK | Tarayıcıda oyna · NextKen Games</title>
+  <meta name="description" content="HELK'i tarayıcıda ücretsiz oyna. Beğenirsen iPhone ve Android için de indir.">
+  <meta property="og:title" content="HELK | Tarayıcıda oyna">
+  <meta property="og:description" content="HELK'i tarayıcıda ücretsiz oyna. Beğenirsen iPhone ve Android için de indir.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nextkengames.pages.dev/oyna/helk/">
+  <meta property="og:image" content="https://nextkengames.pages.dev/assets/og.jpg">
+  <meta name="theme-color" content="#091216">
+  <link rel="icon" type="image/jpeg" href="../../assets/helk/icon.jpg">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:#091216;color:#eff1e7;font-family:Inter,"Segoe UI",Arial,sans-serif}
+    body{display:flex;flex-direction:column;height:100dvh}
+    .bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#111b20;border-bottom:1px solid #2b3c42}
+    .back{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-width:0}
+    .back img{width:32px;height:32px;border-radius:8px;flex:none}
+    .back span{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+    .back b{font-size:15px}
+    .back small{font-size:11px;color:#91a6ac;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stores{margin-left:auto;display:flex;gap:6px;flex:none}
+    .stores a{display:flex;align-items:center;gap:6px;padding:7px 10px;min-height:40px;border-radius:10px;background:#19262c;border:1px solid #2b3c42;color:#eff1e7;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+    .stores a:hover{border-color:#8bc8bd}
+    .stores svg{width:16px;height:16px;fill:currentColor;flex:none}
+    iframe{flex:1;width:100%;border:0;display:block;background:#091216}
+    .stores .short{display:none}
+    @media(max-width:420px){.back small{display:none}.stores a .long{display:none}.stores a .short{display:inline}.stores a{padding:7px 9px}}
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="../../#helk" aria-label="NextKen Games">
+      <img src="../../assets/helk/icon.jpg" alt="">
+      <span><b>HELK</b><small data-t="sub">Beğendin mi? Telefonuna da indir</small></span>
+    </a>
+    <nav class="stores" aria-label="Mağazalar">
+      <a href="https://apps.apple.com/tr/app/id6820585124" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
+        <span class="long" data-t="ios">iPhone için</span><span class="short">iPhone</span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.nextkengames.helk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11 11.2 2.9 3-11.6 6.6 8.7-9.6zm3.9-4.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3.2-2.7 3.2-2.6zM5.9 1.4l11.6 6.6-2.9 3-8.7-9.6z"/></svg>
+        <span class="long" data-t="android">Android için</span><span class="short">Android</span>
+      </a>
+    </nav>
+  </header>
+  <iframe src="oyun/index.html" title="HELK" allow="autoplay; fullscreen"></iframe>
+  <script>
+    (function(){
+      var en=!/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'tr');
+      if(!en)return;
+      var t={sub:'Like it? Get it on your phone',ios:'For iPhone',android:'For Android'};
+      document.documentElement.lang='en';
+      document.title='HELK | Play in your browser · NextKen Games';
+      document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t[el.dataset.t];});
+    })();
+  </script>
+</body>
+</html>
