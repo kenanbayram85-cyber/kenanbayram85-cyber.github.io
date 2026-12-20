@@ -8,7 +8,7 @@ const UI_TEXT = {
     eyebrow: "KENAN BAYRAM · BAĞIMSIZ GELİŞTİRİCİ",
     heroTitle: "Telefon için yaptığım oyunlar ve uygulamalar",
     heroLead:
-      "Dördü de ücretsiz indiriliyor. Trenchfall ve Undercut şimdilik yalnızca iPhone'da, Android sürümleri yolda.",
+      "Dördü de ücretsiz indiriliyor. Undercut ve Trenchfall şimdilik yalnızca iPhone'da, Android sürümleri yolda.",
     filterAll: "Tümü",
     filterGames: "Oyunlar",
     filterApps: "Uygulamalar",
@@ -22,7 +22,7 @@ const UI_TEXT = {
     privacy: "Gizlilik Politikası",
     zoomHint: "Büyütmek için görsele dokun",
     contact: "İletişim",
-    footerNote: "HELK, NextSoccer, Trenchfall ve Undercut'ı Kenan Bayram yapıyor.",
+    footerNote: "NextSoccer, Undercut, Trenchfall ve HELK’in geliştiricisi Kenan Bayram.",
     free: "Ücretsiz",
     version: "Sürüm"
   },
@@ -35,7 +35,7 @@ const UI_TEXT = {
     eyebrow: "KENAN BAYRAM · INDEPENDENT DEVELOPER",
     heroTitle: "Games and apps I make for phones",
     heroLead:
-      "All four are free to download. Trenchfall and Undercut are iPhone only for now; the Android versions are on the way.",
+      "All four are free to download. Undercut and Trenchfall are currently available on iPhone, with Android versions on the way.",
     filterAll: "All",
     filterGames: "Games",
     filterApps: "Apps",
@@ -49,61 +49,13 @@ const UI_TEXT = {
     privacy: "Privacy Policy",
     zoomHint: "Tap a screenshot to enlarge it",
     contact: "Contact",
-    footerNote: "HELK, NextSoccer, Trenchfall and Undercut are made by Kenan Bayram.",
+    footerNote: "NextSoccer, Undercut, Trenchfall and HELK are made by Kenan Bayram.",
     free: "Free",
     version: "Version"
   }
 };
 
 const PROJECTS = [
-  {
-    id: "helk",
-    name: "HELK",
-    type: "game",
-    icon: "assets/helk/icon.jpg",
-    orientation: "portrait",
-    screenshots: [
-      "assets/helk/ss1.jpg",
-      "assets/helk/ss2.jpg",
-      "assets/helk/ss3.jpg",
-      "assets/helk/ss4.jpg",
-      "assets/helk/ss5.jpg"
-    ],
-    appStore: "https://apps.apple.com/tr/app/id6820585124",
-    googlePlay: "https://play.google.com/store/apps/details?id=com.nextkengames.helk",
-    webPlay: "oyna/helk/",
-    privacy: "https://sites.google.com/view/helk-privacy-policy/ana-sayfa",
-    tr: {
-      genre: "Bulmaca",
-      tagline: "8×8 tahtada blok bulmacası, üstüne bir de yayılan enfeksiyon.",
-      description:
-        "Blokları tahtaya yerleştirip dolan satır ve sütunları temizliyorsun. Tahtada bir enfeksiyon var ve her üç hamlede bir yayılıyor. Bir sonraki adımda nereye gideceğini önceden gördüğün için hamleni ona göre planlıyorsun.",
-      highlights: [
-        "Parçayı bırakmadan önce temizlenecek satırlar parlıyor",
-        "Üst üste temizlemeler seri yapıyor, tahtayı tamamen boşaltmak +1000 puan",
-        "Her gün herkese aynı tahta: günlük görev ve günlük seri",
-        "13 başarım, açılan temalar ve 10 parçalık özgün müzik",
-        "İnternetsiz oynanıyor, süre yok; enfeksiyon sen hamle yaptıkça ilerliyor",
-        "Satın alınan hiçbir şey oyunda avantaj sağlamıyor"
-      ],
-      note: "8 dil · İnternetsiz"
-    },
-    en: {
-      genre: "Puzzle",
-      tagline: "A block puzzle on an 8×8 board, with an infection that spreads.",
-      description:
-        "Place blocks and clear full rows and columns. An infection on the board spreads every three moves, and you can see where it will go next, so you plan around it.",
-      highlights: [
-        "Rows and columns light up before you drop a piece",
-        "Back-to-back clears build a streak, and emptying the board is worth +1000",
-        "A daily board that's the same for everyone, with a daily streak",
-        "13 achievements, unlockable themes and a 10-track original soundtrack",
-        "Plays offline with no timer; the infection only moves when you do",
-        "Nothing you can buy gives you an edge"
-      ],
-      note: "8 languages · Offline"
-    }
-  },
   {
     id: "nextsoccer",
     name: "NextSoccer",
@@ -150,6 +102,53 @@ const PROJECTS = [
         "Ads show between matches, never during one, and a one-time purchase removes them"
       ],
       note: "Online and against bots"
+    }
+  },
+  {
+    id: "undercut",
+    name: "Undercut",
+    type: "app",
+    icon: "assets/undercut/icon.jpg",
+    orientation: "portrait",
+    screenshots: [
+      "assets/undercut/ss1.jpg",
+      "assets/undercut/ss2.jpg",
+      "assets/undercut/ss3.jpg",
+      "assets/undercut/ss4.jpg",
+      "assets/undercut/ss5.jpg"
+    ],
+    appStore: "https://apps.apple.com/tr/app/id6840851672",
+    googlePlay: null,
+    privacy: "https://sites.google.com/view/undercut-gizlilik",
+    tr: {
+      genre: "Uygulama · Oyun indirimleri",
+      tagline: "Bilgisayar oyunları için indirim takibi.",
+      description:
+        "Takip ettiğin oyunların Steam, GOG ve Epic fiyatlarına bakıyor, fiyat düşünce bildirim gönderiyor. Hesap açmana gerek yok, reklam ve izleme yok; listen yalnızca telefonunda duruyor.",
+      highlights: [
+        "Steam, GOG ve Epic fiyatları yan yana",
+        "Hedef fiyat koyabiliyorsun: \"300 TL'nin altına düşerse haber ver\"",
+        "Uygulamanın gördüğü en düşük fiyat ve tarihi",
+        "Epic'in o haftaki bedava oyunları ve Friend's Pass filtresi",
+        "Online co-op, Soulslike, RPG, açık dünya gibi kategorilerle arama",
+        "20 ülke, her biri kendi para birimiyle"
+      ],
+      note: "Ücretsiz sürümde 2 oyun · Undercut Pro ile sınırsız, tek seferlik ödeme"
+    },
+    en: {
+      genre: "App · PC game deals",
+      tagline: "Price alerts for PC games.",
+      description:
+        "Undercut checks the Steam, GOG and Epic prices of the games you follow and notifies you when one drops. No account, no ads, no tracking; your list stays on your phone.",
+      highlights: [
+        "Steam, GOG and Epic prices side by side",
+        "Set a target price: \"tell me when it's under $20\"",
+        "The lowest price the app has seen, and when",
+        "Epic's free games of the week and a Friend's Pass filter",
+        "Browse by category: online co-op, Soulslike, RPG, open world",
+        "20 countries, each in its own currency"
+      ],
+      note: "Follow 2 games free · Undercut Pro removes the limit with a one-time purchase"
     }
   },
   {
@@ -200,50 +199,51 @@ const PROJECTS = [
     }
   },
   {
-    id: "undercut",
-    name: "Undercut",
-    type: "app",
-    icon: "assets/undercut/icon.jpg",
+    id: "helk",
+    name: "HELK",
+    type: "game",
+    icon: "assets/helk/icon.jpg",
     orientation: "portrait",
     screenshots: [
-      "assets/undercut/ss1.jpg",
-      "assets/undercut/ss2.jpg",
-      "assets/undercut/ss3.jpg",
-      "assets/undercut/ss4.jpg",
-      "assets/undercut/ss5.jpg"
+      "assets/helk/ss1.jpg",
+      "assets/helk/ss2.jpg",
+      "assets/helk/ss3.jpg",
+      "assets/helk/ss4.jpg",
+      "assets/helk/ss5.jpg"
     ],
-    appStore: "https://apps.apple.com/tr/app/id6840851672",
-    googlePlay: null,
-    privacy: "https://sites.google.com/view/undercut-gizlilik",
+    appStore: "https://apps.apple.com/tr/app/id6820585124",
+    googlePlay: "https://play.google.com/store/apps/details?id=com.nextkengames.helk",
+    webPlay: "oyna/helk/",
+    privacy: "https://sites.google.com/view/helk-privacy-policy/ana-sayfa",
     tr: {
-      genre: "Uygulama · Oyun indirimleri",
-      tagline: "Bilgisayar oyunları için indirim takibi.",
+      genre: "Bulmaca",
+      tagline: "8×8 tahtada blok bulmacası, üstüne bir de yayılan enfeksiyon.",
       description:
-        "Takip ettiğin oyunların Steam, GOG ve Epic fiyatlarına bakıyor, fiyat düşünce bildirim gönderiyor. Hesap açmana gerek yok, reklam ve izleme yok; listen yalnızca telefonunda duruyor.",
+        "Blokları tahtaya yerleştirip dolan satır ve sütunları temizliyorsun. Tahtada bir enfeksiyon var ve her üç hamlede bir yayılıyor. Bir sonraki adımda nereye gideceğini önceden gördüğün için hamleni ona göre planlıyorsun.",
       highlights: [
-        "Steam, GOG ve Epic fiyatları yan yana",
-        "Hedef fiyat koyabiliyorsun: \"300 TL'nin altına düşerse haber ver\"",
-        "Uygulamanın gördüğü en düşük fiyat ve tarihi",
-        "Epic'in o haftaki bedava oyunları ve Friend's Pass filtresi",
-        "Online co-op, Soulslike, RPG, açık dünya gibi kategorilerle arama",
-        "20 ülke, her biri kendi para birimiyle"
+        "Parçayı bırakmadan önce temizlenecek satırlar parlıyor",
+        "Üst üste temizlemeler seri yapıyor, tahtayı tamamen boşaltmak +1000 puan",
+        "Her gün herkese aynı tahta: günlük görev ve günlük seri",
+        "13 başarım, açılan temalar ve 10 parçalık özgün müzik",
+        "İnternetsiz oynanıyor, süre yok; enfeksiyon sen hamle yaptıkça ilerliyor",
+        "Satın alınan hiçbir şey oyunda avantaj sağlamıyor"
       ],
-      note: "Ücretsiz sürümde 2 oyun · Undercut Pro ile sınırsız, tek seferlik ödeme"
+      note: "8 dil · İnternetsiz"
     },
     en: {
-      genre: "App · PC game deals",
-      tagline: "Price alerts for PC games.",
+      genre: "Puzzle",
+      tagline: "A block puzzle on an 8×8 board, with an infection that spreads.",
       description:
-        "Undercut checks the Steam, GOG and Epic prices of the games you follow and notifies you when one drops. No account, no ads, no tracking; your list stays on your phone.",
+        "Place blocks and clear full rows and columns. An infection on the board spreads every three moves, and you can see where it will go next, so you plan around it.",
       highlights: [
-        "Steam, GOG and Epic prices side by side",
-        "Set a target price: \"tell me when it's under $20\"",
-        "The lowest price the app has seen, and when",
-        "Epic's free games of the week and a Friend's Pass filter",
-        "Browse by category: online co-op, Soulslike, RPG, open world",
-        "20 countries, each in its own currency"
+        "Rows and columns light up before you drop a piece",
+        "Back-to-back clears build a streak, and emptying the board is worth +1000",
+        "A daily board that's the same for everyone, with a daily streak",
+        "13 achievements, unlockable themes and a 10-track original soundtrack",
+        "Plays offline with no timer; the infection only moves when you do",
+        "Nothing you can buy gives you an edge"
       ],
-      note: "Follow 2 games free · Undercut Pro removes the limit with a one-time purchase"
+      note: "8 languages · Offline"
     }
   }
 ];
